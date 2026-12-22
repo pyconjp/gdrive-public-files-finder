@@ -36,9 +36,7 @@ def test_write_public_files_to_sheet_formats_row():
     find_public_files.write_public_files_to_sheet(sheet, files)
 
     rows = worksheet.append_rows.call_args.args[0]
-    assert rows == [
-        ["1", "doc", "https://example.com", "PDF", "2026-12-01 12:34:56"]
-    ]
+    assert rows == [["1", "doc", "https://example.com", "PDF", "2026-12-01 12:34:56"]]
 
 
 def test_remove_public_permission_removes_only_anyone(monkeypatch):
@@ -67,3 +65,19 @@ def test_remove_public_permission_removes_only_anyone(monkeypatch):
     remove_public_permisson.remove_public_permission(sheet, service)
 
     assert removed == [("target", "p-anyone")]
+
+
+def test_get_credentials_uses_adc(monkeypatch):
+    """GDRIVE_AUTH=adc のときは Application Default Credentials を使う"""
+    creds = object()
+    calls = []
+
+    def fake_default(scopes):
+        calls.append(scopes)
+        return creds, "project"
+
+    monkeypatch.setenv("GDRIVE_AUTH", "adc")
+    monkeypatch.setattr(find_public_files.google.auth, "default", fake_default)
+
+    assert find_public_files.get_credentials() is creds
+    assert calls == [find_public_files.SCOPES]
