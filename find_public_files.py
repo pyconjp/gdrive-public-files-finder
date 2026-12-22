@@ -4,6 +4,7 @@ import time
 from datetime import datetime
 from random import random
 
+import google.auth
 import gspread
 from gspread.exceptions import APIError
 from googleapiclient.discovery import build
@@ -70,7 +71,16 @@ SHARED_FOLDERS = {
 
 
 def get_credentials():
-    """クレデンシャルを返す"""
+    """クレデンシャルを返す
+
+    環境変数 GDRIVE_AUTH=adc のときは Application Default Credentials を使う。
+    （ローカル: gcloud のサービスアカウントなりすまし、GitHub Actions: Workload Identity連携）
+    それ以外は、従来どおり token.json / credentials.json による OAuth を使う。
+    """
+    if os.environ.get("GDRIVE_AUTH") == "adc":
+        creds, _ = google.auth.default(scopes=SCOPES)
+        return creds
+
     creds = None
     # The file token.json stores the user's access and refresh tokens, and is
     # created automatically when the authorization flow completes for the first
