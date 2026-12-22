@@ -1,0 +1,17 @@
+[project]
+name = "gdrive-public-files-finder"
+version = "0.1.0"
+description = "PyCon JPの共有ドライブ内の公開ファイルを探すスクリプト"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "google-api-python-client>=2.204.1",
+    "google-auth-httplib2>=0.4.4",
+    "google-auth-oauthlib>=1.5.0",
+    "gspread>=6.2.1",
+]
+
+[tool.uv]
+package = false
+# サプライチェーン攻撃対策: 公開から10日未満のパッケージは使わない
+exclude-newer = "10 days"

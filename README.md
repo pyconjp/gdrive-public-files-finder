@@ -5,11 +5,29 @@ Googleドライブ内のPyCon JPの共有ドライブにある公開されてい
 
 ## 環境構築
 
+Python 3.14 以上が必要です。
+
+### uv を使う場合（推奨）
+
 ```bash
-% python3.12 -m venv env
+% uv sync
+```
+
+スクリプトは `uv run` で実行します。
+
+```bash
+% uv run python find_public_files.py
+```
+
+### venv + pip を使う場合
+
+```bash
+% python3.14 -m venv env
 % . env/bin/activate
 (env) % pip install -r requirements.txt
 ```
+
+依存パッケージを変更した場合は `pyproject.toml`（`uv add` / `uv lock`）と `requirements.txt` の両方を更新してください。
 
 ## Google Cloudアプリの作成
 
@@ -29,6 +47,8 @@ Googleドライブ内のPyCon JPの共有ドライブにある公開されてい
 
 ```bash
 (env) % python quickstart.py
+# uv の場合
+% uv run python quickstart.py
 ```
 
 ## 参考
