@@ -15,3 +15,11 @@ dependencies = [
 package = false
 # サプライチェーン攻撃対策: 公開から10日未満のパッケージは使わない
 exclude-newer = "10 days"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

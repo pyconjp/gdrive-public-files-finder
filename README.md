@@ -29,6 +29,14 @@ Python 3.14 以上が必要です。
 
 依存パッケージを変更した場合は `pyproject.toml`（`uv add` / `uv lock`）と `requirements.txt` の両方を更新してください。
 
+## テスト
+
+```bash
+% uv run pytest
+```
+
+GitHub Actions（`.github/workflows/test.yml`）で、push・プルリクエスト時に自動実行されます。
+
 ## Google Cloudアプリの作成
 
 * Google Cloudでアプリを作成
